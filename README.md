@@ -1,14 +1,16 @@
-# chessEngine
+# To-do
 
-## Todo
-### Phase 1, Chess Client
-[x] Board Representation
-[] FEN Parsing and Board Visualisation
-[] Pseudo-Legal Move Generation (Magic Bitboards)
-[] State Saving (Zobrist Hashing)
-[] PERFT Testing
-
-### Phase 2, Searching
-
-
-### Phase 3, Evaluation
+- [x] Board Representation
+- [x] FEN Parsing
+- [x] Non-Sliding Attacks
+- [x] Sliding Attacks (Using PEXT)
+- [x] Weird Moves
+- [x] Pseudo-Legal Move Generation
+- [x] Move Making / Unmaking
+- [x] PERFT
+- [x] Basic Eval (Material + Piece-Square Tables)
+- [x] Basic Search (Minimax + Alpha-Beta Pruning + Best-First Ordering + Quiescence Search)
+- [ ] Zobrist Hashing (Draw by Repetition + Eval Speedup)
+- [ ] UCI Compliance
+- [ ] Board-Centric Move Generation
+- [ ] Better Eval

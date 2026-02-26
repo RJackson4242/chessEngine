@@ -1,112 +1,118 @@
 #pragma once
-#include <cstdint>
 
-using BitBoard = uint64_t;
-constexpr BitBoard FULL_BOARD = 0xFFFFFFFFFFFFFFFF;
-constexpr BitBoard EMPTY_BOARD = 0x0000000000000000;
-constexpr BitBoard RANK_1 = 0x00000000000000FF;
-constexpr BitBoard RANK_2 = 0x000000000000FF00;
-constexpr BitBoard RANK_3 = 0x0000000000FF0000;
-constexpr BitBoard RANK_4 = 0x00000000FF000000;
-constexpr BitBoard RANK_5 = 0x000000FF00000000;
-constexpr BitBoard RANK_6 = 0x0000FF0000000000;
-constexpr BitBoard RANK_7 = 0x00FF000000000000;
-constexpr BitBoard RANK_8 = 0xFF00000000000000;
-constexpr BitBoard FILE_A = 0x0101010101010101;
-constexpr BitBoard FILE_B = 0x0202020202020202;
-constexpr BitBoard FILE_C = 0x0404040404040404;
-constexpr BitBoard FILE_D = 0x0808080808080808;
-constexpr BitBoard FILE_E = 0x1010101010101010;
-constexpr BitBoard FILE_F = 0x2020202020202020;
-constexpr BitBoard FILE_G = 0x4040404040404040;
-constexpr BitBoard FILE_H = 0x8080808080808080;
+// Macros
+#define GET_BIT(bitboard, square) ((bitboard) & (1ULL << (square)))
+#define SET_BIT(bitboard, square) ((bitboard) |= (1ULL << (square)))
+#define POP_BIT(bitboard, square) ((bitboard) &= ~(1ULL << (square)))
 
-using Square = uint8_t;
-constexpr Square A1 = 0;
-constexpr Square B1 = 1;
-constexpr Square C1 = 2;
-constexpr Square D1 = 3;
-constexpr Square E1 = 4;
-constexpr Square F1 = 5;
-constexpr Square G1 = 6;
-constexpr Square H1 = 7;
-constexpr Square A2 = 8;
-constexpr Square B2 = 9;
-constexpr Square C2 = 10;
-constexpr Square D2 = 11;
-constexpr Square E2 = 12;
-constexpr Square F2 = 13;
-constexpr Square G2 = 14;
-constexpr Square H2 = 15;
-constexpr Square A3 = 16;
-constexpr Square B3 = 17;
-constexpr Square C3 = 18;
-constexpr Square D3 = 19;
-constexpr Square E3 = 20;
-constexpr Square F3 = 21;
-constexpr Square G3 = 22;
-constexpr Square H3 = 23;
-constexpr Square A4 = 24;
-constexpr Square B4 = 25;
-constexpr Square C4 = 26;
-constexpr Square D4 = 27;
-constexpr Square E4 = 28;
-constexpr Square F4 = 29;
-constexpr Square G4 = 30;
-constexpr Square H4 = 31;
-constexpr Square A5 = 32;
-constexpr Square B5 = 33;
-constexpr Square C5 = 34;
-constexpr Square D5 = 35;
-constexpr Square E5 = 36;
-constexpr Square F5 = 37;
-constexpr Square G5 = 38;
-constexpr Square H5 = 39;
-constexpr Square A6 = 40;
-constexpr Square B6 = 41;
-constexpr Square C6 = 42;
-constexpr Square D6 = 43;
-constexpr Square E6 = 44;
-constexpr Square F6 = 45;
-constexpr Square G6 = 46;
-constexpr Square H6 = 47;
-constexpr Square A7 = 48;
-constexpr Square B7 = 49;
-constexpr Square C7 = 50;
-constexpr Square D7 = 51;
-constexpr Square E7 = 52;
-constexpr Square F7 = 53;
-constexpr Square G7 = 54;
-constexpr Square H7 = 55;
-constexpr Square A8 = 56;
-constexpr Square B8 = 57;
-constexpr Square C8 = 58;
-constexpr Square D8 = 59;
-constexpr Square E8 = 60;
-constexpr Square F8 = 61;
-constexpr Square G8 = 62;
-constexpr Square H8 = 63;
-constexpr Square NO_SQUARE = 64;
-constexpr Square NUM_SQUARES = 64;
+// Big-Endian Rank-File Mapping
+enum Square
+{
+    none = -1,
+    a8,
+    b8,
+    c8,
+    d8,
+    e8,
+    f8,
+    g8,
+    h8,
+    a7,
+    b7,
+    c7,
+    d7,
+    e7,
+    f7,
+    g7,
+    h7,
+    a6,
+    b6,
+    c6,
+    d6,
+    e6,
+    f6,
+    g6,
+    h6,
+    a5,
+    b5,
+    c5,
+    d5,
+    e5,
+    f5,
+    g5,
+    h5,
+    a4,
+    b4,
+    c4,
+    d4,
+    e4,
+    f4,
+    g4,
+    h4,
+    a3,
+    b3,
+    c3,
+    d3,
+    e3,
+    f3,
+    g3,
+    h3,
+    a2,
+    b2,
+    c2,
+    d2,
+    e2,
+    f2,
+    g2,
+    h2,
+    a1,
+    b1,
+    c1,
+    d1,
+    e1,
+    f1,
+    g1,
+    h1
+};
 
-using Colour = uint8_t;
-constexpr Colour WHITE = 0;
-constexpr Colour BLACK = 1;
-constexpr Colour NO_COLOUR = 2;
-constexpr Colour NUM_COLORS = 2;
+enum Colour
+{
+    WHITE,
+    BLACK,
+    BOTH
+};
 
-using PieceType = uint8_t;
-constexpr PieceType PAWN = 0;
-constexpr PieceType KNIGHT = 1;
-constexpr PieceType BISHOP = 2;
-constexpr PieceType ROOK = 3;
-constexpr PieceType QUEEN = 4;
-constexpr PieceType KING = 5;
-constexpr PieceType NO_PIECE = 6;
-constexpr PieceType NUM_PIECES = 6;
+enum PieceType
+{
+    PAWN,
+    KNIGHT,
+    BISHOP,
+    ROOK,
+    QUEEN,
+    KING
+};
 
-using CastlingRights = uint8_t;
-constexpr CastlingRights WHITE_KING_SIDE = 0b0001;
-constexpr CastlingRights WHITE_QUEEN_SIDE = 0b0010;
-constexpr CastlingRights BLACK_KING_SIDE = 0b0100;
-constexpr CastlingRights BLACK_QUEEN_SIDE = 0b1000;
+enum CastlingRights
+{
+    WK = 1,
+    WQ = 2,
+    BK = 4,
+    BQ = 8
+};
+
+const int castling_rights_update[64] = {
+    7, 15, 15, 15, 3, 15, 15, 11,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    15, 15, 15, 15, 15, 15, 15, 15,
+    13, 15, 15, 15, 12, 15, 15, 14};
+
+const unsigned long long notAFile = 0xFEFEFEFEFEFEFEFEULL;
+const unsigned long long notABFile = 0xFCFCFCFCFCFCFCFCULL;
+const unsigned long long notABCDFile = 0xF0F0F0F0F0F0F0F0ULL;
+const unsigned long long notHFile = 0x7F7F7F7F7F7F7F7F;
+const unsigned long long notGHFile = 0x3F3F3F3F3F3F3F3F;
+const unsigned long long notEFGHFile = 0x0F0F0F0F0F0F0F0FULL;

@@ -13,7 +13,8 @@ BudaPEXT is a custom chess engine custom-built from scratch in C++. Using a 64-b
 
 - x86-64 CPU that supports the BMI2 instruction set (Intel Haswell (2013) / AMD Excavator (2015) or newer)
 - GCC / Clang Compiler
-  Because BudaPEX relies on hardware intrinsics, you must compile with the `mbmi2` flag. For maximum performance, the `-O3` flag is highly reccomended.
+
+Because BudaPEXT relies on hardware intrinsics, you must compile with the `mbmi2` flag. For maximum performance, the `-O3` flag is highly reccomended.
 
 ```bash
 g++ -O3 -mbmi2 attacks.cpp board.cpp main.cpp movegen.cpp perft.cpp evaluate.cpp search.cpp -o "budapext"
